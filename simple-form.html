@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Submit Form</title>
+</head>
+<body>
+  <h2>Simple Form</h2>
+
+  <!-- The form -->
+  <form id="myForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Phone:</label><br>
+    <input type="text" id="phone"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email"><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+
+  <!-- Message area -->
+  <p id="message" style="color: green; font-weight: bold;"></p>
+
+  <script>
+    // This function fills in the form fields
+    function fillForm() {
+      document.getElementById("name").value = "Samyuktha";
+      document.getElementById("phone").value = "9876543210";
+      document.getElementById("email").value = "samyuktha@example.com";
+    }
+
+    // This function shows a success message
+    function showMessage() {
+      document.getElementById("message").textContent = "Submitted Successfully!";
+    }
+
+    // When the page loads, fill the form and submit after 1 second
+    window.onload = function() {
+      fillForm();
+
+      // Submit the form after 1 second
+      setTimeout(function() {
+        document.getElementById("myForm").dispatchEvent(new Event("submit"));
+      }, 1000);
+    };
+
+    // When the form is submitted
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Don't go to another page
+
+      // Just show the message (no real server submission)
+      showMessage();
+    });
+  </script>
+</body>
+</html>
